@@ -1,0 +1,27 @@
+[package]
+name = "exacto"
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.92"
+license = "Apache-2.0"
+description = "Integer-only transformer inference, bit-identical on every machine: no_std, no floats, runs natively and as WebAssembly."
+readme = "README.md"
+keywords = ["inference", "deterministic", "no_std", "wasm", "quantization"]
+categories = ["no-std", "algorithms", "wasm"]
+# the weights are downloaded and converted locally (tools/fetch_model.sh, tools/export_int.py), never packaged
+include = ["src/**", "tables/**", "Cargo.toml", "README.md", "LICENSE", "NOTICE"]
+
+[dependencies]
+
+[dev-dependencies]
+blake2 = "0.10"
+serde_json = "1"
+
+[lib]
+test = true
+
+[profile.test]
+opt-level = 2
+
+[workspace]
+exclude = ["tools"]

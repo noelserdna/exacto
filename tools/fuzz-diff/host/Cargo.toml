@@ -1,0 +1,23 @@
+[package]
+name = "fuzz-host"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+fuzz-core = { path = "../core" }
+exacto = { path = "../../.." }
+wasmi = "=0.39.1"
+serde_json = "1"
+hex = "0.4"
+
+# native side: overflow checks off (as in the guest), but unwinding so that panics are caught
+[profile.release]
+opt-level = 3
+codegen-units = 1
+overflow-checks = false
+debug = false
+
+[workspace]
+resolver = "3"

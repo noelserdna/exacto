@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="t">
+  <title id="t">Exacto</title>
+  <!-- graphite tile; a 4 x 4 grid of cells, one of them set; one exact stroke through it -->
+  <rect width="128" height="128" rx="20" fill="#1E2124"/>
+  <g fill="none" stroke="#5B6167" stroke-width="1.5">
+    <rect x="25" y="25" width="17" height="17"/><rect x="45" y="25" width="17" height="17"/>
+    <rect x="65" y="25" width="17" height="17"/><rect x="85" y="25" width="17" height="17"/>
+    <rect x="25" y="45" width="17" height="17"/><rect x="45" y="45" width="17" height="17"/>
+    <rect x="85" y="45" width="17" height="17"/>
+    <rect x="25" y="65" width="17" height="17"/><rect x="45" y="65" width="17" height="17"/>
+    <rect x="65" y="65" width="17" height="17"/><rect x="85" y="65" width="17" height="17"/>
+    <rect x="25" y="85" width="17" height="17"/><rect x="45" y="85" width="17" height="17"/>
+    <rect x="65" y="85" width="17" height="17"/><rect x="85" y="85" width="17" height="17"/>
+  </g>
+  <rect x="65" y="45" width="17" height="17" fill="#E63B2E"/>
+  <line x1="14" y1="53.5" x2="114" y2="53.5" stroke="#E63B2E" stroke-width="1"/>
+  <line x1="73.5" y1="14" x2="73.5" y2="114" stroke="#E63B2E" stroke-width="1"/>
+</svg>

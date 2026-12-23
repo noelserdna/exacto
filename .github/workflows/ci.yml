@@ -1,0 +1,65 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: build and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      # rustup reads rust-toolchain.toml: the pinned Rust, the wasm32 target, rust-src, clippy and rustfmt
+      - name: Install the pinned toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: Build
+        run: cargo build --release --all-targets
+      - name: Clippy
+        run: cargo clippy --release --all-targets
+      - name: Test (without weights the weight-dependent tests are skipped with a warning)
+        run: cargo test --release
+
+  wasm:
+    name: build for wasm32-unknown-unknown
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: Build the library (no_std)
+        run: cargo build --release --lib --target wasm32-unknown-unknown
+      - name: Build the fuzzing guest as a smart contract is built
+        run: tools/fuzz-diff/build-guest.sh
+      - name: No floating-point types in the engine's source
+        run: "! grep -rnwE 'f32|f64' src"
+
+  weights:
+    name: golden trace on the real weights
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the pinned toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: Cache the official build
+        uses: actions/cache@v4
+        with:
+          path: weights/tinydecide
+          key: tinydecide-aa745b73a2db9a43bce731f0e8e5c90a6899fe2c
+      - name: Download (SHA-256 checked) and convert
+        run: |
+          pip install -r tools/requirements.txt
+          tools/fetch_model.sh
+          python tools/export_int.py
+      - name: model_id, golden trace and split plans
+        run: cargo test --release --test golden -- --nocapture

@@ -1,0 +1,18 @@
+Exacto
+Copyright 2026 the Exacto authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Exacto runs TinyDecide, a model by TheREZOR, published on Hugging Face as TheREZOR/TinyDecide under the
+Apache License, Version 2.0: https://huggingface.co/TheREZOR/TinyDecide
+The weights are not redistributed in this repository. tools/fetch_model.sh downloads them from Hugging Face at
+commit aa745b73a2db9a43bce731f0e8e5c90a6899fe2c and checks their SHA-256; tools/export_int.py converts them into
+the integer format Exacto runs. Integer weights produced this way are a derivative of TinyDecide: keep its license
+and this attribution when you publish them.
+
+TinyDecide's backbone is ELECTRA-small (google/electra-small-discriminator, Apache License 2.0), from
+"ELECTRA: Pre-training Text Encoders as Discriminators Rather Than Generators", K. Clark, M.-T. Luong, Q. V. Le and
+C. D. Manning, ICLR 2020.
+
+Exacto is an independent implementation: it is not affiliated with or endorsed by the authors of TinyDecide or
+ELECTRA.
