@@ -1,4 +1,5 @@
-<p align="center"><img src="assets/banner.svg" alt="Exacto: inferencia de transformers solo con enteros. Los mismos bits en cualquier máquina." width="100%"></p>
+<p align="center"><img src="assets/banner.jpg" alt="A precise graphite grid of bits crossed by a single signal-red line" width="100%">
+  <br><img src="assets/banner.svg" alt="Exacto: inferencia de transformers solo con enteros. Los mismos bits en cualquier máquina." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img alt="Licencia: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-1E2124?style=flat-square"></a>
