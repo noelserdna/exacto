@@ -12,6 +12,11 @@
 
 <p align="center"><a href="README.es.md">Leer en español</a></p>
 
+
+> **Live on Radix mainnet.** A sentiment classifier runs *inside* a smart contract on Radix mainnet, in one
+> transaction (~0.35 XRD), with the same integer approach as this engine. Try it with your Radix Wallet:
+> **[ia.aprendescrypto.com](https://ia.aprendescrypto.com)** · the paper (EN/ES) is linked there.
+
 ---
 
 ## What it is

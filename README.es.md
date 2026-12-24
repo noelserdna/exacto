@@ -12,6 +12,11 @@
 
 <p align="center"><a href="README.md">Read in English</a></p>
 
+
+> **En mainnet de Radix.** Un clasificador de sentimiento se ejecuta *dentro* de un contrato inteligente en mainnet de
+> Radix, en una transacción (~0,35 XRD), con el mismo enfoque entero que este motor. Pruébalo con tu Radix Wallet:
+> **[ia.aprendescrypto.com](https://ia.aprendescrypto.com)** · el artículo (ES/EN) está enlazado allí.
+
 ---
 
 ## Qué es
